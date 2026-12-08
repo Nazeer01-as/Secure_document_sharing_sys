@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
+import { getDocumentAuditHandler } from '../controllers/audit.controller';
 import { createDocumentController } from '../controllers/document.controller';
 import { requireAuth } from '../middleware/auth';
 import { csrfProtection } from '../middleware/csrf';
@@ -40,6 +41,7 @@ export function createDocumentRouter(storageService: StorageService): Router {
     csrfProtection,
     controller.revokeDocumentPermission
   );
+  router.get('/:id/audit', requireAuth, getDocumentAuditHandler);
 
   return router;
 }

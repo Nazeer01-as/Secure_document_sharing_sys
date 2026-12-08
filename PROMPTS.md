@@ -63,3 +63,21 @@ Provided the full TrustVault project specification (functional requirements, sec
 2. **No-Store Caching & Cross-Origin Frame Safety**: `/view` and `/download` set `Cache-Control: no-store, no-cache, must-revalidate, private` and `X-Content-Type-Options: nosniff` so revoked documents are never served from browser caches.
 3. **Compensating Rollback on Upload Failure**: If PostgreSQL fails after storage upload, the uploaded object is deleted from Supabase Storage so orphaned confidential blobs are not left behind.
 4. **Concurrency-Safe Duplicate Share Prevention**: Duplicate shares are rejected both by an upfront query and by catching PostgreSQL `P2002` against `uq_active_document_recipient`.
+
+---
+
+## Stage 5: Audit Trail Endpoints, Admin Inspection & Tamper-Detection Tests
+
+### What Was Built
+- `backend/src/validators/audit.validators.ts`: Zod validation for pagination, `AuditAction` filtering, document UUID filter, search string, and sort order (`asc`/`desc`).
+- `backend/src/controllers/audit.controller.ts` & `backend/src/routes/audit.routes.ts`:
+  - `GET /api/documents/:id/audit`: Restricted to document owner or `ADMIN` (works even if the document's file was deleted).
+  - `GET /api/audit/my-activity`: Scoped to records where the user is the actor OR owns the target document.
+  - `GET /api/audit/admin`: Restricted via `requireAdmin`; returns system-wide audit logs and summary counts.
+  - `GET /api/audit/verify`: Runs `verifyAuditChain()` across the full `audit_logs` hash chain.
+- Tests: `backend/src/__tests__/auditVerify.test.ts`, `tests/audit-trail.test.ts`, `tests/api-security.test.ts`.
+
+### Security Refinements Made
+1. **Owner Visibility vs. Cross-Tenant Isolation**: On `/api/audit/my-activity`, an owner sees actions performed on their own documents by recipients (e.g., `VIEW`, `DOWNLOAD`), without ever seeing unrelated users' activity.
+2. **BigInt Serialization**: `sequence_num` (`BIGSERIAL`) is explicitly converted via `Number(entry.sequenceNum)` in DTO mapping so JSON responses never fail with `TypeError: Do not know how to serialize a BigInt`.
+3. **Deleted Document Audit Retention**: `getDocumentAuditHandler` queries `prisma.document.findUnique` without filtering `deletedAt: null`, ensuring owners and admins can still audit historical actions on deleted documents.

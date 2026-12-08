@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import { env } from './config/env';
 import { createApiRateLimiter, createAuthRateLimiter } from './middleware/rateLimit';
+import { createAuditRouter } from './routes/audit.routes';
 import { createAuthRouter } from './routes/auth.routes';
 import { createDocumentRouter } from './routes/document.routes';
 import { defaultStorageService, StorageService } from './services/storage.service';
@@ -65,6 +66,7 @@ export function createApp(options: AppOptions = {}) {
   const authRateLimiter = createAuthRateLimiter(options.authRateLimitMax ?? 15);
   app.use('/api/auth', createAuthRouter(authRateLimiter));
   app.use('/api/documents', createDocumentRouter(options.storageService ?? defaultStorageService));
+  app.use('/api/audit', createAuditRouter());
 
   // 404 handler for unknown API routes
   app.use((_req: Request, res: Response) => {
