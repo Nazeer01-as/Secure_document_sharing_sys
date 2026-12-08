@@ -46,3 +46,20 @@ Provided the full TrustVault project specification (functional requirements, sec
 2. **User Enumeration Timing Mitigation**: `loginHandler` runs `bcrypt.compare` against a dummy bcrypt hash when the email is not found, equalizing response latency and returning a generic `"Invalid email or password"` error.
 3. **JSONB Hash Determinism**: PostgreSQL `JSONB` reorders keys internally; `stableStringify` recursively sorts keys before computing `entry_hash` and during chain verification so DB round-trips always match.
 4. **Vitest Path Globs on Windows**: Initial `path.resolve(__dirname, ...)` globs failed to match in Vitest 3 on Windows because of backslashes; switched to relative POSIX globs (`src/**/*.test.ts`, `../tests/**/*.test.ts`).
+
+---
+
+## Stage 4: Document Upload, Private Storage, Sharing & Immediate Revocation
+
+### What Was Built
+- `backend/src/utils/fileValidation.ts`: File size, extension, declared MIME type, and binary magic-byte validation (`PDF`, `DOC`, `DOCX`, `TXT`, `PNG`, `JPG`), plus filename sanitization against path traversal and header injection.
+- `backend/src/services/storage.service.ts`: `SupabaseStorageService` accessing private Supabase Storage strictly server-side (no public URLs or signed URLs exposed) and `InMemoryStorageService` for isolated automated testing.
+- `backend/src/validators/document.validators.ts`: UUID parameter validation, pagination bounds, and share request validation.
+- `backend/src/controllers/document.controller.ts` & `backend/src/routes/document.routes.ts`: Upload, owned/shared listings, metadata, separate `/view` (`inline`) and `/download` (`attachment`) streams with `Cache-Control: no-store`, owner-only `DELETE`, `POST /share`, `GET /permissions`, and `DELETE /share/:recipientId`.
+- Tests: `backend/src/__tests__/fileValidation.test.ts`, `tests/documents.test.ts`, `tests/sharing-and-revocation.test.ts`.
+
+### Security Refinements Made
+1. **Magic-Byte Verification**: Attackers renaming `.html` or `.exe` to `.pdf` with a spoofed `Content-Type` are blocked by binary signature checks before any file reaches storage.
+2. **No-Store Caching & Cross-Origin Frame Safety**: `/view` and `/download` set `Cache-Control: no-store, no-cache, must-revalidate, private` and `X-Content-Type-Options: nosniff` so revoked documents are never served from browser caches.
+3. **Compensating Rollback on Upload Failure**: If PostgreSQL fails after storage upload, the uploaded object is deleted from Supabase Storage so orphaned confidential blobs are not left behind.
+4. **Concurrency-Safe Duplicate Share Prevention**: Duplicate shares are rejected both by an upfront query and by catching PostgreSQL `P2002` against `uq_active_document_recipient`.

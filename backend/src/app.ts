@@ -2,13 +2,17 @@ import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
+import multer from 'multer';
 import { env } from './config/env';
 import { createApiRateLimiter, createAuthRateLimiter } from './middleware/rateLimit';
 import { createAuthRouter } from './routes/auth.routes';
+import { createDocumentRouter } from './routes/document.routes';
+import { defaultStorageService, StorageService } from './services/storage.service';
 
 export interface AppOptions {
   authRateLimitMax?: number;
   apiRateLimitMax?: number;
+  storageService?: StorageService;
 }
 
 export function createApp(options: AppOptions = {}) {
@@ -60,6 +64,7 @@ export function createApp(options: AppOptions = {}) {
 
   const authRateLimiter = createAuthRateLimiter(options.authRateLimitMax ?? 15);
   app.use('/api/auth', createAuthRouter(authRateLimiter));
+  app.use('/api/documents', createDocumentRouter(options.storageService ?? defaultStorageService));
 
   // 404 handler for unknown API routes
   app.use((_req: Request, res: Response) => {
@@ -68,6 +73,15 @@ export function createApp(options: AppOptions = {}) {
 
   // Global error handler (never leaks internal stack traces in production)
   app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        res.status(413).json({ error: 'File exceeds maximum allowed size of 10MB' });
+        return;
+      }
+      res.status(400).json({ error: `Upload error: ${err.message}` });
+      return;
+    }
+
     if (err.message.startsWith('CORS policy')) {
       res.status(403).json({ error: 'Origin not allowed' });
       return;
