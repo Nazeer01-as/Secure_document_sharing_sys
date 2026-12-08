@@ -27,3 +27,22 @@ Provided the full TrustVault project specification (functional requirements, sec
    - *Fix applied*: Added a PostgreSQL partial unique index `uq_active_document_recipient ON document_permissions(document_id, recipient_id) WHERE is_active = true`, preventing duplicate active shares while preserving full revocation history.
 3. **Cross-Origin Cookie & CSRF Strategy (Vercel + Render)**:
    - *Decision*: Because the frontend (`*.vercel.app`) and backend (`*.onrender.com`) live on different top-level sites, `SameSite=Lax` cookies are omitted on cross-origin XHR/fetch requests. Production cookies will use `HttpOnly; Secure; SameSite=None` paired with explicit origin allowlisting and `X-CSRF-Token` validation.
+
+---
+
+## Stage 3: Authentication, Server-Side Sessions, CSRF & Audit Hashing
+
+### What Was Built
+- `backend/src/utils/crypto.ts`: Opaque token generator, SHA-256 hashing, HMAC-SHA256 signing, constant-time comparison, and `stableStringify` canonical JSON serializer.
+- `backend/src/services/audit.service.ts`: `appendAuditLog()` with `pg_advisory_xact_lock` serialization + `verifyAuditChain()`.
+- `backend/src/middleware/csrf.ts`: Signed double-submit CSRF cookie (`tv_csrf`) + `X-CSRF-Token` validation + `Origin` header check.
+- `backend/src/middleware/auth.ts`: `requireAuth` (verifies `SHA-256(tv_session)` against PostgreSQL `sessions` and enforces expiration) and `requireAdmin`.
+- `backend/src/middleware/rateLimit.ts`: Rate limiters for auth endpoints and general API endpoints.
+- `backend/src/controllers/auth.controller.ts` & `backend/src/routes/auth.routes.ts`: `/api/auth/csrf-token`, `/register`, `/login`, `/logout`, `/me`.
+- Tests: `backend/src/__tests__/crypto.test.ts`, `backend/src/__tests__/app-security.test.ts`, and `tests/auth.test.ts`.
+
+### Security Refinements Made
+1. **Mass Assignment Prevention on Registration**: `registerSchema` parses only `name`, `email`, and `password`, and `registerHandler` hardcodes `role: 'USER'` so clients cannot self-escalate to `ADMIN` during signup.
+2. **User Enumeration Timing Mitigation**: `loginHandler` runs `bcrypt.compare` against a dummy bcrypt hash when the email is not found, equalizing response latency and returning a generic `"Invalid email or password"` error.
+3. **JSONB Hash Determinism**: PostgreSQL `JSONB` reorders keys internally; `stableStringify` recursively sorts keys before computing `entry_hash` and during chain verification so DB round-trips always match.
+4. **Vitest Path Globs on Windows**: Initial `path.resolve(__dirname, ...)` globs failed to match in Vitest 3 on Windows because of backslashes; switched to relative POSIX globs (`src/**/*.test.ts`, `../tests/**/*.test.ts`).

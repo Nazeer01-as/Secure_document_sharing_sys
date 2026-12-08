@@ -3,8 +3,15 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { env } from './config/env';
+import { createApiRateLimiter, createAuthRateLimiter } from './middleware/rateLimit';
+import { createAuthRouter } from './routes/auth.routes';
 
-export function createApp() {
+export interface AppOptions {
+  authRateLimitMax?: number;
+  apiRateLimitMax?: number;
+}
+
+export function createApp(options: AppOptions = {}) {
   const app = express();
 
   // Trust proxy for Render / reverse-proxy rate limiting & secure cookies
@@ -41,6 +48,8 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
+  app.use('/api', createApiRateLimiter(options.apiRateLimitMax ?? 300));
+
   app.get('/api/health', (_req: Request, res: Response) => {
     res.status(200).json({
       status: 'ok',
@@ -48,6 +57,9 @@ export function createApp() {
       timestamp: new Date().toISOString(),
     });
   });
+
+  const authRateLimiter = createAuthRateLimiter(options.authRateLimitMax ?? 15);
+  app.use('/api/auth', createAuthRouter(authRateLimiter));
 
   // 404 handler for unknown API routes
   app.use((_req: Request, res: Response) => {
