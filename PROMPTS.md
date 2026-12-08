@@ -81,3 +81,18 @@ Provided the full TrustVault project specification (functional requirements, sec
 1. **Owner Visibility vs. Cross-Tenant Isolation**: On `/api/audit/my-activity`, an owner sees actions performed on their own documents by recipients (e.g., `VIEW`, `DOWNLOAD`), without ever seeing unrelated users' activity.
 2. **BigInt Serialization**: `sequence_num` (`BIGSERIAL`) is explicitly converted via `Number(entry.sequenceNum)` in DTO mapping so JSON responses never fail with `TypeError: Do not know how to serialize a BigInt`.
 3. **Deleted Document Audit Retention**: `getDocumentAuditHandler` queries `prisma.document.findUnique` without filtering `deletedAt: null`, ensuring owners and admins can still audit historical actions on deleted documents.
+
+---
+
+## Stage 6: React SaaS Frontend Application
+
+### What Was Built
+- `frontend/src/api/client.ts`: Axios instance (`withCredentials: true`) with automatic `X-CSRF-Token` fetch/injection on mutating requests and single-retry handling if CSRF token expires.
+- `frontend/src/context/AuthContext.tsx` & `ProtectedRoute.tsx`: Server-verified authentication context (`GET /api/auth/me`) and route guards.
+- `frontend/src/components/`: Dark navy & white `Layout.tsx`, `ShareDocumentModal.tsx`, `PermissionBadge.tsx`, `ActionBadge.tsx`.
+- All 12 required views/modals: Landing, Register, Login, Dashboard, My Documents, Shared With Me, Upload Document, Share Document Modal, Document Viewer (blob streaming with `URL.revokeObjectURL` cleanup), Audit History, User Profile, and Admin Console.
+- `frontend/vercel.json`: SPA fallback rewrite for client-side routing on Vercel.
+
+### Security Refinements Made
+1. **Blob-Based Secure Document Viewer**: Rather than embedding cross-origin `<iframe src="https://api.../view">` (which would require loosening `X-Frame-Options` / `frame-ancestors`), `DocumentViewerPage` fetches `/api/documents/:id/view` via `axios` with `withCredentials: true` and `responseType: 'blob'`, then revokes the temporary object URL on unmount.
+2. **UI vs. Backend Separation**: Even though UI hides the Download button for `VIEW`-only users, backend `/api/documents/:id/download` independently rejects `VIEW` users with `403`.
