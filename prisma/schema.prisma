@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PermissionLevel {
+  VIEW
+  DOWNLOAD
+}
+
+enum AuditAction {
+  REGISTER
+  LOGIN
+  LOGOUT
+  UPLOAD
+  SHARE
+  REVOKE
+  VIEW
+  DOWNLOAD
+  DELETE
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  sessions            Session[]
+  ownedDocuments      Document[]           @relation("DocumentOwner")
+  grantedPermissions  DocumentPermission[] @relation("PermissionOwner")
+  receivedPermissions DocumentPermission[] @relation("PermissionRecipient")
+  auditLogs           AuditLog[]           @relation("AuditActor")
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  tokenHash String   @unique @map("token_hash") @db.Char(64)
+  userId    String   @map("user_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  userAgent String?  @map("user_agent") @db.VarChar(512)
+  ipAddress String?  @map("ip_address") @db.VarChar(64)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Document {
+  id               String    @id @default(uuid()) @db.Uuid
+  ownerId          String    @map("owner_id") @db.Uuid
+  originalFilename String    @map("original_filename") @db.VarChar(255)
+  storageKey       String    @unique @map("storage_key") @db.VarChar(512)
+  mimeType         String    @map("mime_type") @db.VarChar(127)
+  fileSize         Int       @map("file_size")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz
+
+  owner       User                 @relation("DocumentOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  permissions DocumentPermission[]
+  auditLogs   AuditLog[]
+
+  @@index([ownerId, deletedAt])
+  @@index([createdAt])
+  @@map("documents")
+}
+
+model DocumentPermission {
+  id              String          @id @default(uuid()) @db.Uuid
+  documentId      String          @map("document_id") @db.Uuid
+  ownerId         String          @map("owner_id") @db.Uuid
+  recipientId     String          @map("recipient_id") @db.Uuid
+  permissionLevel PermissionLevel @map("permission_level")
+  isActive        Boolean         @default(true) @map("is_active")
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  revokedAt       DateTime?       @map("revoked_at") @db.Timestamptz
+
+  document  Document @relation(fields: [documentId], references: [id], onDelete: Restrict)
+  owner     User     @relation("PermissionOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  recipient User     @relation("PermissionRecipient", fields: [recipientId], references: [id], onDelete: Restrict)
+
+  @@index([documentId, recipientId, isActive])
+  @@index([recipientId, isActive])
+  @@index([ownerId])
+  @@map("document_permissions")
+}
+
+model AuditLog {
+  id           String      @id @default(uuid()) @db.Uuid
+  sequenceNum  BigInt      @unique @default(autoincrement()) @map("sequence_num")
+  actorId      String      @map("actor_id") @db.Uuid
+  action       AuditAction
+  documentId   String?     @map("document_id") @db.Uuid
+  metadata     Json
+  timestamp    DateTime    @default(now()) @db.Timestamptz
+  previousHash String      @map("previous_hash") @db.Char(64)
+  entryHash    String      @unique @map("entry_hash") @db.Char(64)
+
+  actor    User      @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  document Document? @relation(fields: [documentId], references: [id], onDelete: Restrict)
+
+  @@index([actorId, timestamp])
+  @@index([documentId, timestamp])
+  @@index([action, timestamp])
+  @@index([sequenceNum])
+  @@map("audit_logs")
+}
