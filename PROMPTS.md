@@ -96,3 +96,13 @@ Provided the full TrustVault project specification (functional requirements, sec
 ### Security Refinements Made
 1. **Blob-Based Secure Document Viewer**: Rather than embedding cross-origin `<iframe src="https://api.../view">` (which would require loosening `X-Frame-Options` / `frame-ancestors`), `DocumentViewerPage` fetches `/api/documents/:id/view` via `axios` with `withCredentials: true` and `responseType: 'blob'`, then revokes the temporary object URL on unmount.
 2. **UI vs. Backend Separation**: Even though UI hides the Download button for `VIEW`-only users, backend `/api/documents/:id/download` independently rejects `VIEW` users with `403`.
+
+---
+
+## Stage 7: Threat Model, Documentation, Deployment Blueprint & GitHub Push
+
+### What Was Built
+- `THREATS.md`: Detailed analysis of all 13 security threats mapped directly to TrustVault backend protections and Vitest/Supertest test suites.
+- `README.md`: Complete developer onboarding, schema overview, API docs, env vars, testing commands, security guarantees (G1–G5), and known limitations.
+- `render.yaml` & `docs/deployment.md`: Deployment Blueprint and step-by-step instructions for Supabase + Render + Vercel.
+- `docs/security-test-report.md`: Honest report of the 20 executed unit/HTTP security tests and instructions for running the 9 live PostgreSQL integration suites once `DATABASE_URL` is configured.

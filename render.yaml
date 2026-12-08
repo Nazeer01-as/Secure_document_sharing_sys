@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: trustvault-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run prisma:generate && npm run build --workspace=backend
+    startCommand: npm run prisma:migrate:deploy && npm run start --workspace=backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: SESSION_TTL_HOURS
+        value: 24
+      - key: SUPABASE_STORAGE_BUCKET
+        value: trustvault-documents
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CSRF_SECRET
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
