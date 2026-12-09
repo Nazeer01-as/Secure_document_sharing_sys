@@ -135,3 +135,13 @@ Provided the full TrustVault project specification (functional requirements, sec
 - Render deployed the backend at `https://trustvault-api-4147.onrender.com` (verified live `200 OK` on `/api/health` and `/api/auth/csrf-token` with `Access-Control-Allow-Origin: https://secure-document-sharing-sys.vercel.app`).
 - Inspecting the live Vercel JS bundle (`/assets/index-DFI48pPF.js`) showed `VITE_API_BASE_URL` had been set to `https://trustvault-api.onrender.com` (an unrelated suspended service returning `503`) instead of `https://trustvault-api-4147.onrender.com`.
 - Updated `README.md` with the verified live deployment URLs and instructed updating `VITE_API_BASE_URL` in Vercel + redeploying.
+
+---
+
+## UI Overhaul: Enterprise Security Command Center (Blue & Silver)
+
+### What Was Built
+- Established Blue & Silver design tokens in `frontend/src/styles/theme.css` and `frontend/src/index.css` (`#101C2C`, `#17283D`, `#2563EB`, `#1D4ED8`, `#DBEAFE`, `#C0C7D1`, `#E2E8F0`, `#F4F6FA`).
+- Built modular service layer (`frontend/src/services/*.ts`), `ToastContext`, and reusable component library (`common/`, `forms/`, `layout/`, `dashboard/`, `documents/`, `security/`).
+- Implemented all 15 Enterprise Command Center pages/modals with `React.lazy` code splitting: Landing, Login, Register, Security Command Center Dashboard, My Documents, Shared With Me, Upload Document, Document Viewer, Share Securely Modal, Access Management, Audit Trail, Security Events, User Profile, Settings, and Admin Console.
+- Added 3 additive backend endpoints (`PATCH /api/auth/profile`, `POST /api/auth/change-password`, `GET /api/audit/admin/users`) so Profile, Settings, and Admin User Management use real PostgreSQL state with zero fake data.

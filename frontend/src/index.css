@@ -1,1 +1,17 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
+
+@theme {
+  --color-deep-navy: #101C2C;
+  --color-dark-navy: #17283D;
+  --color-enterprise-blue: #2563EB;
+  --color-royal-blue: #1D4ED8;
+  --color-light-blue: #DBEAFE;
+  --color-silver: #C0C7D1;
+  --color-cool-silver: #E2E8F0;
+  --color-canvas: #F4F6FA;
+  --color-tv-success: #16A34A;
+  --color-tv-warning: #D97706;
+  --color-tv-danger: #DC2626;
+  --color-tv-info: #0284C7;
+}

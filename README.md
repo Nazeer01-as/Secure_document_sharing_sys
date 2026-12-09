@@ -17,7 +17,7 @@ Conventional file-sharing tools frequently rely on guessable share links, long-l
 - **Granular Sharing (`VIEW` vs. `DOWNLOAD`)**: Owners share documents with registered users by email. Separate `/view` and `/download` endpoints block `VIEW`-only recipients from downloading via the API (`403 Forbidden`).
 - **Immediate Access Revocation**: Revoking access updates PostgreSQL immediately (`is_active = false`), causing all subsequent metadata, `/view`, and `/download` requests to fail instantly (`Cache-Control: no-store`).
 - **Tamper-Evident Append-Only Audit Trail**: Records `REGISTER`, `LOGIN`, `LOGOUT`, `UPLOAD`, `SHARE`, `REVOKE`, `VIEW`, `DOWNLOAD`, and `DELETE` inside advisory-locked PostgreSQL transactions, protected by `BEFORE UPDATE`/`BEFORE DELETE` database triggers and verifiable via SHA-256 hash chaining.
-- **Role-Aware SaaS UI**: 12 views/modals including Landing, Register, Login, Dashboard, My Documents, Shared With Me, Upload, Share Modal, Secure Blob Viewer, Audit History, Profile, and Admin Console.
+- **Enterprise Security Command Center UI (Blue & Silver)**: 15 responsive pages and modals including Landing, Split-Screen Login & Register (with password strength indicator), Command Center Dashboard, My Documents (table/grid, search/filter/sort), Shared With Me, Drag-and-Drop Upload, Secure Blob Viewer, Share Securely Modal, Access Management, Audit Trail (table/timeline + SHA-256 integrity panel), Security Events, User Profile, Settings, and Admin Console (User Management + Global Audit).
 
 ---
 
@@ -77,6 +77,8 @@ Defined in [prisma/schema.prisma](file:///d:/secure_documents/prisma/schema.pris
 - `POST /api/auth/login` — Verifies credentials, creates session, logs `LOGIN`.
 - `POST /api/auth/logout` — Deletes session from PostgreSQL, logs `LOGOUT`.
 - `GET /api/auth/me` — Returns authenticated user and fresh CSRF token.
+- `PATCH /api/auth/profile` — Updates authenticated user's display name.
+- `POST /api/auth/change-password` — Verifies current password with `bcrypt`, updates password hash, and invalidates other active sessions.
 
 ### Documents & Sharing (`/api/documents`)
 - `POST /api/documents/upload` — Multipart `file` upload (`PDF`, `DOC`, `DOCX`, `TXT`, `PNG`, `JPG`, max 10 MB), logs `UPLOAD`.
@@ -95,6 +97,7 @@ Defined in [prisma/schema.prisma](file:///d:/secure_documents/prisma/schema.pris
 - `GET /api/audit/my-activity` — Returns actions by the user or on documents owned by the user.
 - `GET /api/audit/verify` — Verifies the full SHA-256 hash chain from genesis to latest record.
 - `GET /api/audit/admin` — `ADMIN`-only; global audit trail and system metrics.
+- `GET /api/audit/admin/users` — `ADMIN`-only; paginated user management overview.
 
 ---
 

@@ -60,6 +60,23 @@ export interface SharedDocumentItem {
   };
 }
 
+export interface DocumentMetadataResponse {
+  document: {
+    id: string;
+    ownerId: string;
+    originalFilename: string;
+    mimeType: string;
+    fileSize: number;
+    createdAt: string;
+    owner: {
+      id: string;
+      name: string;
+      email: string;
+    };
+  };
+  accessLevel: 'OWNER' | 'VIEW' | 'DOWNLOAD';
+}
+
 export interface DocumentPermissionRecord {
   id: string;
   permissionLevel: PermissionLevel;
@@ -105,9 +122,28 @@ export interface AuditVerificationResult {
   reason: string | null;
 }
 
+export interface AdminStats {
+  totalUsers: number;
+  totalDocuments: number;
+  totalActiveShares: number;
+  totalAuditLogs: number;
+}
+
+export interface AdminUserRecord {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  createdAt: string;
+  documentCount: number;
+  activeSessions: number;
+}
+
 export interface PaginationMeta {
   page: number;
   limit: number;
   total: number;
   totalPages: number;
 }
+
+export type SecuritySeverity = 'info' | 'warning' | 'critical';

@@ -47,9 +47,22 @@ describe('HTTP Security Middleware (Health, CORS, CSRF, Input Validation, Auth G
     expect(res.body.error).toBe('Validation failed');
   });
 
-  it('rejects unauthenticated requests to /api/auth/me with 401', async () => {
+  it('rejects unauthenticated requests to /api/auth/me and /api/audit/admin/users with 401', async () => {
     const res = await request(app).get('/api/auth/me');
     expect(res.status).toBe(401);
+
+    const adminUsersRes = await request(app).get('/api/audit/admin/users');
+    expect(adminUsersRes.status).toBe(401);
+  });
+
+  it('rejects state-changing profile and password endpoints without CSRF token', async () => {
+    const profileRes = await request(app).patch('/api/auth/profile').send({ name: 'New Name' });
+    expect(profileRes.status).toBe(403);
+
+    const pwRes = await request(app)
+      .post('/api/auth/change-password')
+      .send({ currentPassword: 'old', newPassword: 'NewPassword1' });
+    expect(pwRes.status).toBe(403);
   });
 
   it('enforces rate limiting on authentication endpoints', async () => {

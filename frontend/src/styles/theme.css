@@ -1,0 +1,57 @@
+:root {
+  --tv-deep-navy: #101C2C;
+  --tv-dark-navy: #17283D;
+  --tv-enterprise-blue: #2563EB;
+  --tv-royal-blue: #1D4ED8;
+  --tv-light-blue: #DBEAFE;
+  --tv-silver: #C0C7D1;
+  --tv-cool-silver: #E2E8F0;
+  --tv-bg: #F4F6FA;
+  --tv-white: #FFFFFF;
+
+  --tv-success: #16A34A;
+  --tv-warning: #D97706;
+  --tv-danger: #DC2626;
+  --tv-info: #0284C7;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--tv-deep-navy);
+    background-color: var(--tv-bg);
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--tv-enterprise-blue);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes tv-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tv-modal-enter {
+  animation: tv-fade-in 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
