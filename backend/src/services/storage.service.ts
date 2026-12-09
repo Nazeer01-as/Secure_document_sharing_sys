@@ -1,10 +1,45 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { env } from '../config/env';
+import { prisma } from '../lib/prisma';
 
 export interface StorageService {
   uploadFile(storageKey: string, buffer: Buffer, mimeType: string): Promise<void>;
   downloadFile(storageKey: string): Promise<Buffer>;
   deleteFile(storageKey: string): Promise<void>;
+}
+
+/**
+ * Private PostgreSQL BYTEA storage adapter (works with Neon / standard PostgreSQL).
+ * Files are stored in a dedicated table and streamed strictly server-side.
+ */
+export class PostgresStorageService implements StorageService {
+  async uploadFile(storageKey: string, buffer: Buffer): Promise<void> {
+    await prisma.documentBlob.create({
+      data: {
+        storageKey,
+        data: Uint8Array.from(buffer),
+      },
+    });
+  }
+
+  async downloadFile(storageKey: string): Promise<Buffer> {
+    const blob = await prisma.documentBlob.findUnique({
+      where: { storageKey },
+      select: { data: true },
+    });
+
+    if (!blob) {
+      throw new Error('File not found in storage');
+    }
+
+    return Buffer.from(blob.data);
+  }
+
+  async deleteFile(storageKey: string): Promise<void> {
+    await prisma.documentBlob.deleteMany({
+      where: { storageKey },
+    });
+  }
 }
 
 /**
@@ -98,4 +133,7 @@ export class InMemoryStorageService implements StorageService {
   }
 }
 
-export const defaultStorageService = new SupabaseStorageService();
+export const defaultStorageService: StorageService =
+  env.STORAGE_PROVIDER === 'supabase'
+    ? new SupabaseStorageService()
+    : new PostgresStorageService();

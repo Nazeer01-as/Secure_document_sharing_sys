@@ -106,3 +106,12 @@ Provided the full TrustVault project specification (functional requirements, sec
 - `README.md`: Complete developer onboarding, schema overview, API docs, env vars, testing commands, security guarantees (G1–G5), and known limitations.
 - `render.yaml` & `docs/deployment.md`: Deployment Blueprint and step-by-step instructions for Supabase + Render + Vercel.
 - `docs/security-test-report.md`: Honest report of the 20 executed unit/HTTP security tests and instructions for running the 9 live PostgreSQL integration suites once `DATABASE_URL` is configured.
+
+---
+
+## Neon PostgreSQL Migration & Pluggable Private Storage
+
+### Change Made
+- Added `DocumentBlob` model in `prisma/schema.prisma` and additive migration `prisma/migrations/20261209000000_add_document_blobs/migration.sql`.
+- Added `PostgresStorageService` in `backend/src/services/storage.service.ts` and `STORAGE_PROVIDER` (`postgres` | `supabase`, default `postgres`) in `backend/src/config/env.ts`.
+- Updated `.env.example`, `render.yaml`, `docs/deployment.md`, and `README.md` for **Neon PostgreSQL** so the entire app (database + private server-side file streaming + all 29 tests) works with a single Neon `DATABASE_URL` and zero external storage dependency, while preserving `SupabaseStorageService` via `STORAGE_PROVIDER=supabase`.

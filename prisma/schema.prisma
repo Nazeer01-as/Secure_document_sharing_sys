@@ -121,3 +121,12 @@ model AuditLog {
   @@index([sequenceNum])
   @@map("audit_logs")
 }
+
+model DocumentBlob {
+  id         String   @id @default(uuid()) @db.Uuid
+  storageKey String   @unique @map("storage_key") @db.VarChar(512)
+  data       Bytes
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@map("document_blobs")
+}

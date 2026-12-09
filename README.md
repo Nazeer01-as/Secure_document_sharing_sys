@@ -25,10 +25,10 @@ Conventional file-sharing tools frequently rely on guessable share links, long-l
 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4, React Router v7, Axios, Lucide React, Vite
 - **Backend**: Node.js, Express, TypeScript, Zod, Multer v2, Helmet, `express-rate-limit`, `bcrypt`
-- **Database**: PostgreSQL (Supabase) + Prisma ORM (`v6`)
-- **Storage**: Private Supabase Storage bucket (`@supabase/supabase-js`)
+- **Database**: PostgreSQL (**Neon** / any PostgreSQL) + Prisma ORM (`v6`)
+- **Storage**: Private server-side storage (`STORAGE_PROVIDER=postgres` in private `document_blobs` table, or `STORAGE_PROVIDER=supabase` for a private Supabase Storage bucket)
 - **Testing**: Vitest + Supertest
-- **Deployment Targets**: Vercel (Frontend), Render (Backend), Supabase (PostgreSQL + Private Storage)
+- **Deployment Targets**: Vercel (Frontend), Render (Backend), Neon (PostgreSQL + Private Blob Storage)
 
 ---
 
@@ -46,12 +46,10 @@ Conventional file-sharing tools frequently rely on guessable share links, long-l
    ├── Magic-Byte Upload Validator (PDF, DOC, DOCX, TXT, PNG, JPG)
    ├── Transactional Audit Logger (pg_advisory_xact_lock + SHA-256 Hash Chain)
    │
-   ├──▶ [ PostgreSQL (Supabase) ]
+   ├──▶ [ PostgreSQL (Neon) ]
    │       ├── users, sessions, documents, document_permissions
-   │       └── audit_logs (BEFORE UPDATE / DELETE triggers)
-   │
-   └──▶ [ Private Supabase Storage Bucket ]
-           └── Accessed exclusively server-side via service-role key
+   │       ├── audit_logs (BEFORE UPDATE / DELETE triggers)
+   │       └── document_blobs (private BYTEA storage when STORAGE_PROVIDER=postgres)
 ```
 
 ---
@@ -146,9 +144,8 @@ See [.env.example](file:///d:/secure_documents/.env.example):
 - `SESSION_SECRET` (min 32 chars)
 - `CSRF_SECRET` (min 32 chars)
 - `SESSION_TTL_HOURS` (default `24`)
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY` (backend only, never exposed to frontend)
-- `SUPABASE_STORAGE_BUCKET` (private bucket name, e.g., `trustvault-documents`)
+- `STORAGE_PROVIDER` (`postgres` default for Neon/PostgreSQL private `document_blobs`, or `supabase`)
+- `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` *(only needed if `STORAGE_PROVIDER=supabase`)*
 - `VITE_API_BASE_URL` (frontend API base URL)
 
 ---

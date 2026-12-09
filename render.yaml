@@ -13,8 +13,8 @@ services:
         value: 4000
       - key: SESSION_TTL_HOURS
         value: 24
-      - key: SUPABASE_STORAGE_BUCKET
-        value: trustvault-documents
+      - key: STORAGE_PROVIDER
+        value: postgres
       - key: DATABASE_URL
         sync: false
       - key: FRONTEND_ORIGIN
@@ -23,7 +23,3 @@ services:
         generateValue: true
       - key: CSRF_SECRET
         generateValue: true
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false
