@@ -55,6 +55,14 @@ export function createApp(options: AppOptions = {}) {
 
   app.use('/api', createApiRateLimiter(options.apiRateLimitMax ?? 300));
 
+  app.get('/', (_req: Request, res: Response) => {
+    res.status(200).json({
+      service: 'TrustVault API',
+      status: 'ok',
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', (_req: Request, res: Response) => {
     res.status(200).json({
       status: 'ok',
