@@ -3,14 +3,12 @@ services:
     name: trustvault-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm run prisma:generate && npm run build --workspace=backend
+    buildCommand: npm install --include=dev && npm run prisma:generate && npm run build --workspace=backend
     startCommand: npm run prisma:migrate:deploy && npm run start --workspace=backend
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 4000
       - key: SESSION_TTL_HOURS
         value: 24
       - key: STORAGE_PROVIDER

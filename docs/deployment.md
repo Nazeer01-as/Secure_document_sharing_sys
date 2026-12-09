@@ -18,6 +18,12 @@ Follow these steps to deploy TrustVault with **Neon PostgreSQL**, private server
 
 ## 2. Render (Backend Express API)
 1. Connect your **private** GitHub repository (`Nazeer01-as/Secure_document_sharing_sys`) in Render using the included [render.yaml](file:///d:/secure_documents/render.yaml) Blueprint (or create a Web Service from the repo root).
+   - If creating a Web Service manually instead of Blueprint, set:
+     - **Root Directory:** *(leave blank / repo root)*
+     - **Build Command:** `npm install --include=dev && npm run prisma:generate && npm run build --workspace=backend`
+     - **Start Command:** `npm run prisma:migrate:deploy && npm run start --workspace=backend`
+     - **Health Check Path:** `/api/health`
+     *(Note: `--include=dev` is required when `NODE_ENV=production` so `typescript`, `@types/*`, and `prisma` CLI are installed during the build.)*
 2. Set environment variables in Render:
    - `NODE_ENV=production`
    - `PORT=4000`
