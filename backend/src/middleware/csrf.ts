@@ -34,7 +34,7 @@ export function csrfProtection(req: Request, res: Response, next: NextFunction):
   const origin = req.header('origin');
   if (origin) {
     const allowedOrigins = env.FRONTEND_ORIGIN.split(',')
-      .map((o) => o.trim())
+      .map((o) => o.trim().replace(/\/+$/, ''))
       .filter(Boolean);
     if (!allowedOrigins.includes(origin)) {
       res.status(403).json({ error: 'CSRF validation failed: disallowed origin' });

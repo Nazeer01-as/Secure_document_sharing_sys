@@ -31,7 +31,7 @@ export function createApp(options: AppOptions = {}) {
   );
 
   const allowedOrigins = env.FRONTEND_ORIGIN.split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   app.use(
