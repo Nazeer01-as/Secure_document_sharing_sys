@@ -126,3 +126,12 @@ Provided the full TrustVault project specification (functional requirements, sec
   - Configured `transactionOptions: { maxWait: 10000, timeout: 15000 }` in `backend/src/lib/prisma.ts`.
   - Increased `testTimeout` to `90000` in `backend/vitest.config.ts`.
 - **Result:** All 9 test files (29/29 tests, 0 skipped) passed against live Neon PostgreSQL, including real PostgreSQL trigger exceptions (`P0001`) and live hash-chain tamper detection.
+
+---
+
+## Production Deployment Diagnosis & Live URL Verification
+
+### Issue Found
+- Render deployed the backend at `https://trustvault-api-4147.onrender.com` (verified live `200 OK` on `/api/health` and `/api/auth/csrf-token` with `Access-Control-Allow-Origin: https://secure-document-sharing-sys.vercel.app`).
+- Inspecting the live Vercel JS bundle (`/assets/index-DFI48pPF.js`) showed `VITE_API_BASE_URL` had been set to `https://trustvault-api.onrender.com` (an unrelated suspended service returning `503`) instead of `https://trustvault-api-4147.onrender.com`.
+- Updated `README.md` with the verified live deployment URLs and instructed updating `VITE_API_BASE_URL` in Vercel + redeploying.

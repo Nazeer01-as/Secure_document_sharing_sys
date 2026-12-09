@@ -166,11 +166,14 @@ See [docs/security-test-report.md](file:///d:/secure_documents/docs/security-tes
 
 ---
 
-## Deployment Instructions (Supabase + Render + Vercel)
+## Live Deployment
+
+- **Frontend (Vercel):** <https://secure-document-sharing-sys.vercel.app>
+- **Backend API (Render):** <https://trustvault-api-4147.onrender.com>
+- **API Health Check:** <https://trustvault-api-4147.onrender.com/api/health>
+- **GitHub Repository:** <https://github.com/Nazeer01-as/Secure_document_sharing_sys>
 
 Detailed step-by-step deployment instructions are provided in [docs/deployment.md](file:///d:/secure_documents/docs/deployment.md) and [render.yaml](file:///d:/secure_documents/render.yaml).
-
-- **Live Deployment URL**: *Pending final cloud provisioning (see [docs/deployment.md](file:///d:/secure_documents/docs/deployment.md)).*
 
 ---
 
