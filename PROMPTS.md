@@ -115,3 +115,14 @@ Provided the full TrustVault project specification (functional requirements, sec
 - Added `DocumentBlob` model in `prisma/schema.prisma` and additive migration `prisma/migrations/20261209000000_add_document_blobs/migration.sql`.
 - Added `PostgresStorageService` in `backend/src/services/storage.service.ts` and `STORAGE_PROVIDER` (`postgres` | `supabase`, default `postgres`) in `backend/src/config/env.ts`.
 - Updated `.env.example`, `render.yaml`, `docs/deployment.md`, and `README.md` for **Neon PostgreSQL** so the entire app (database + private server-side file streaming + all 29 tests) works with a single Neon `DATABASE_URL` and zero external storage dependency, while preserving `SupabaseStorageService` via `STORAGE_PROVIDER=supabase`.
+
+---
+
+## Live Neon PostgreSQL Verification & Timeout Tuning
+
+### Issue Discovered During Live Cloud Testing
+- Running 15–20 sequential Supertest + Prisma interactive `$transaction` round-trips against remote Neon (`us-east-2`) exceeded Vitest's initial `20s` per-test timeout and Prisma's default `5s` interactive transaction timeout.
+- **Fix Applied:**
+  - Configured `transactionOptions: { maxWait: 10000, timeout: 15000 }` in `backend/src/lib/prisma.ts`.
+  - Increased `testTimeout` to `90000` in `backend/vitest.config.ts`.
+- **Result:** All 9 test files (29/29 tests, 0 skipped) passed against live Neon PostgreSQL, including real PostgreSQL trigger exceptions (`P0001`) and live hash-chain tamper detection.
