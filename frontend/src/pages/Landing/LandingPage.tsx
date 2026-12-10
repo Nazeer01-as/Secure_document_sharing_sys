@@ -19,7 +19,7 @@ export function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#F4F6FA] text-[#101C2C]">
-      {/* Top Navbar */}
+      {/* Header */}
       <header className="sticky top-0 z-40 border-b border-[#17283D] bg-[#101C2C] text-white">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5">
@@ -35,17 +35,14 @@ export function LandingPage() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-[#C0C7D1]">
-            <a href="#why-trustvault" className="hover:text-white transition-colors">
-              Why TrustVault
+            <a href="#features" className="hover:text-white transition-colors">
+              Features
             </a>
-            <a href="#capabilities" className="hover:text-white transition-colors">
-              Capabilities
+            <a href="#workflow" className="hover:text-white transition-colors">
+              Workflow
             </a>
-            <a href="#how-it-works" className="hover:text-white transition-colors">
-              How It Works
-            </a>
-            <a href="#security-features" className="hover:text-white transition-colors">
-              Security Guarantees
+            <a href="#security" className="hover:text-white transition-colors">
+              Security
             </a>
           </nav>
 
@@ -55,7 +52,7 @@ export function LandingPage() {
                 to="/dashboard"
                 className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
               >
-                Command Center
+                Dashboard
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : (
@@ -78,23 +75,23 @@ export function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="bg-[#101C2C] text-white border-b border-[#17283D]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-22">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#2563EB]/40 bg-[#17283D] px-3 py-1.5 text-xs font-semibold text-[#DBEAFE]">
+              <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#2563EB]/40 bg-[#17283D] px-3 py-1.5 text-xs font-medium text-[#DBEAFE]">
                 <Lock className="h-3.5 w-3.5 text-[#2563EB]" />
-                Enterprise Document Governance &amp; Access Control
+                Confidential Document Governance
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl leading-[1.12]">
                 Your Documents. Your Control. Your Security.
               </h1>
 
-              <p className="text-base text-[#C0C7D1] leading-relaxed max-w-xl">
-                Securely share confidential documents, control access permissions, and maintain
-                complete visibility over every interaction.
+              <p className="text-base text-[#C0C7D1] leading-relaxed max-w-lg">
+                Share sensitive files with granular permissions, instant revocation, and a
+                tamper-evident audit trail.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -113,84 +110,79 @@ export function LandingPage() {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 border-t border-[#17283D] pt-6 text-xs">
-                <div>
-                  <p className="font-semibold text-white">Private By Default</p>
-                  <p className="text-[#C0C7D1] mt-0.5">No public bucket URLs</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-white">Instant Revocation</p>
-                  <p className="text-[#C0C7D1] mt-0.5">Live PostgreSQL checks</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-white">SHA-256 Audit Chain</p>
-                  <p className="text-[#C0C7D1] mt-0.5">Append-only DB triggers</p>
-                </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#17283D] pt-6 text-xs text-[#C0C7D1]">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+                  Private by Default
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                  Instant Revocation
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]" />
+                  SHA-256 Audit Chain
+                </span>
               </div>
             </div>
 
-            {/* Product Command Center Preview */}
+            {/* Clean Command Center Preview */}
             <div className="lg:col-span-6">
               <div className="rounded-[14px] border border-[#C0C7D1]/20 bg-[#17283D] p-3 shadow-2xl">
                 <div className="rounded-[10px] border border-[#E2E8F0] bg-[#F4F6FA] overflow-hidden text-[#101C2C]">
-                  {/* Mock window bar */}
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-white px-4 py-2.5">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
-                      <span className="text-xs font-bold text-[#101C2C]">
-                        Security Command Center
-                      </span>
+                      <span className="text-xs font-bold text-[#101C2C]">TrustVault Vault</span>
                     </div>
                     <span className="rounded-[6px] bg-green-50 px-2 py-0.5 text-[10px] font-semibold text-[#16A34A]">
-                      Platform Preview
+                      Preview
                     </span>
                   </div>
 
                   <div className="p-4 space-y-3">
-                    {/* Preview metric cards */}
                     <div className="grid grid-cols-3 gap-2.5">
                       <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-3">
-                        <p className="text-[10px] font-semibold uppercase text-slate-500">
-                          Secure Vault
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">
+                          Storage
                         </p>
-                        <p className="mt-1 text-sm font-bold text-[#101C2C]">Private Storage</p>
+                        <p className="mt-1 text-xs font-bold text-[#101C2C]">Private</p>
                       </div>
                       <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-3">
-                        <p className="text-[10px] font-semibold uppercase text-slate-500">
-                          Permission Model
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">
+                          Access
                         </p>
-                        <p className="mt-1 text-sm font-bold text-[#2563EB]">VIEW / DOWNLOAD</p>
+                        <p className="mt-1 text-xs font-bold text-[#2563EB]">Role-Checked</p>
                       </div>
                       <div className="rounded-[8px] border border-[#E2E8F0] bg-white p-3">
-                        <p className="text-[10px] font-semibold uppercase text-slate-500">
-                          Audit Ledger
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">
+                          Ledger
                         </p>
-                        <p className="mt-1 text-sm font-bold text-[#16A34A]">Hash-Chained</p>
+                        <p className="mt-1 text-xs font-bold text-[#16A34A]">Hash-Chained</p>
                       </div>
                     </div>
 
-                    {/* Preview access control table */}
                     <div className="rounded-[8px] border border-[#E2E8F0] bg-white overflow-hidden">
                       <div className="border-b border-[#E2E8F0] bg-[#F4F6FA] px-3 py-2 flex items-center justify-between">
                         <span className="text-[11px] font-semibold text-[#101C2C]">
-                          Access Control &amp; Audit Matrix
+                          Access Policy
                         </span>
-                        <span className="text-[10px] text-slate-500">Server-Enforced</span>
+                        <span className="text-[10px] text-slate-500">Live Enforcement</span>
                       </div>
                       <div className="divide-y divide-[#E2E8F0] text-xs">
-                        <div className="flex items-center justify-between px-3 py-2">
+                        <div className="flex items-center justify-between px-3 py-2.5">
                           <span className="font-medium">Q4_Board_Minutes.pdf</span>
                           <span className="inline-flex items-center gap-1 rounded bg-[#DBEAFE] px-2 py-0.5 text-[10px] font-semibold text-[#1D4ED8]">
-                            <Eye className="h-3 w-3" /> VIEW ONLY
+                            <Eye className="h-3 w-3" /> VIEW
                           </span>
                         </div>
-                        <div className="flex items-center justify-between px-3 py-2">
+                        <div className="flex items-center justify-between px-3 py-2.5">
                           <span className="font-medium">Vendor_NDA_Signed.docx</span>
                           <span className="inline-flex items-center gap-1 rounded bg-green-50 px-2 py-0.5 text-[10px] font-semibold text-[#16A34A]">
                             <Download className="h-3 w-3" /> DOWNLOAD
                           </span>
                         </div>
-                        <div className="flex items-center justify-between px-3 py-2">
+                        <div className="flex items-center justify-between px-3 py-2.5">
                           <span className="font-medium">M&amp;A_Financials.pdf</span>
                           <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-[#D97706]">
                             <ShieldOff className="h-3 w-3" /> REVOKED
@@ -206,34 +198,25 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Section 1: Why TrustVault */}
-      <section id="why-trustvault" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+      {/* Core Capabilities */}
+      <section id="features" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
-            Why TrustVault?
+            Why TrustVault
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#101C2C] sm:text-3xl">
-            Built for strict server-side authorization, not link-based guesswork
+            Built for server-enforced confidentiality
           </h2>
-          <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-            Traditional cloud folders leak data through public links, long-lived signed URLs,
-            and client-side UI checks. TrustVault enforces every security boundary inside
-            Express and PostgreSQL before a single byte is streamed.
-          </p>
         </div>
 
-        {/* Sections 2–5 */}
-        <div id="capabilities" className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-6 shadow-xs">
             <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#DBEAFE] text-[#2563EB]">
               <Lock className="h-5 w-5" />
             </div>
-            <h3 className="mt-4 text-base font-semibold text-[#101C2C]">
-              Secure Document Sharing
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Every uploaded file defaults to private and is validated by binary magic-byte
-              signature before entering private storage.
+            <h3 className="mt-4 text-sm font-semibold text-[#101C2C]">Private Sharing</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Files remain private by default with zero public storage links.
             </p>
           </div>
 
@@ -241,12 +224,9 @@ export function LandingPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#DBEAFE] text-[#2563EB]">
               <FileCheck2 className="h-5 w-5" />
             </div>
-            <h3 className="mt-4 text-base font-semibold text-[#101C2C]">
-              Granular Permission Control
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Assign explicit VIEW or DOWNLOAD permissions per recipient. Separate API endpoints
-              reject unauthorized download attempts with HTTP 403.
+            <h3 className="mt-4 text-sm font-semibold text-[#101C2C]">Granular Permissions</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Assign VIEW or DOWNLOAD access enforced on separate API routes.
             </p>
           </div>
 
@@ -254,12 +234,9 @@ export function LandingPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-amber-50 text-[#D97706]">
               <ShieldOff className="h-5 w-5" />
             </div>
-            <h3 className="mt-4 text-base font-semibold text-[#101C2C]">
-              Immediate Access Revocation
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Revoking a recipient updates PostgreSQL immediately and streams with no-store
-              headers so old bookmarks and tokens fail on the next request.
+            <h3 className="mt-4 text-sm font-semibold text-[#101C2C]">Instant Revocation</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Revoke recipient access immediately on the very next request.
             </p>
           </div>
 
@@ -267,106 +244,99 @@ export function LandingPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-green-50 text-[#16A34A]">
               <History className="h-5 w-5" />
             </div>
-            <h3 className="mt-4 text-base font-semibold text-[#101C2C]">
-              Tamper-Evident Audit Trail
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              Every action is recorded in an append-only SHA-256 hash chain guarded by
-              PostgreSQL BEFORE UPDATE and BEFORE DELETE triggers.
+            <h3 className="mt-4 text-sm font-semibold text-[#101C2C]">Tamper-Evident Audit</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Append-only SHA-256 hash chain protected at the database layer.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Section 6: How It Works */}
-      <section id="how-it-works" className="border-y border-[#E2E8F0] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
-              How It Works
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#101C2C]">
-              End-to-end confidential document workflow
-            </h2>
+      {/* Workflow */}
+      <section id="workflow" className="border-y border-[#E2E8F0] bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
+                How It Works
+              </p>
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#101C2C]">
+                Three simple steps
+              </h2>
+            </div>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F4F6FA] p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#101C2C] text-xs font-bold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#101C2C] text-xs font-bold text-white">
                   01
                 </span>
                 <Upload className="h-4 w-4 text-[#2563EB]" />
-                <h3 className="text-sm font-semibold text-[#101C2C]">Upload &amp; Isolate</h3>
+                <h3 className="text-sm font-semibold text-[#101C2C]">Upload Privately</h3>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                Upload PDF, Word, text, or image documents. The server inspects magic bytes,
-                assigns an internal UUID key, and locks access to your account.
+              <p className="mt-2.5 text-xs text-slate-600">
+                Upload PDF, Word, text, or image files validated on the server.
               </p>
             </div>
 
             <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F4F6FA] p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#101C2C] text-xs font-bold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#101C2C] text-xs font-bold text-white">
                   02
                 </span>
                 <KeyRound className="h-4 w-4 text-[#2563EB]" />
-                <h3 className="text-sm font-semibold text-[#101C2C]">Assign &amp; Stream</h3>
+                <h3 className="text-sm font-semibold text-[#101C2C]">Grant Access</h3>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                Share with registered recipients using VIEW or DOWNLOAD permissions. All file
-                bytes stream exclusively through authenticated backend endpoints.
+              <p className="mt-2.5 text-xs text-slate-600">
+                Share with registered users using VIEW or DOWNLOAD permissions.
               </p>
             </div>
 
             <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F4F6FA] p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#101C2C] text-xs font-bold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#101C2C] text-xs font-bold text-white">
                   03
                 </span>
                 <ShieldCheck className="h-4 w-4 text-[#16A34A]" />
-                <h3 className="text-sm font-semibold text-[#101C2C]">Revoke &amp; Verify</h3>
+                <h3 className="text-sm font-semibold text-[#101C2C]">Revoke &amp; Audit</h3>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                Revoke permissions at any instant and run live SHA-256 hash-chain verification
-                across your entire document governance history.
+              <p className="mt-2.5 text-xs text-slate-600">
+                Revoke permissions anytime and verify the audit hash chain.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 7: Security Features */}
-      <section id="security-features" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-[14px] border border-[#17283D] bg-[#101C2C] p-8 sm:p-10 text-white">
+      {/* Security Summary */}
+      <section id="security" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="rounded-[14px] border border-[#17283D] bg-[#101C2C] p-8 text-white">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
                 Security Architecture
               </p>
-              <h2 className="mt-2 text-2xl font-bold">
-                Hardened against OWASP access-control &amp; tampering risks
-              </h2>
-              <p className="mt-3 text-sm text-[#C0C7D1] leading-relaxed">
-                Designed around strict server verification, HTTP-only session cookies, and
-                immutable cryptographic audit trails.
+              <h2 className="mt-2 text-2xl font-bold">Zero-trust backend enforcement</h2>
+              <p className="mt-2 text-sm text-[#C0C7D1]">
+                Every permission check runs on the server before streaming a single byte.
               </p>
             </div>
 
             <div className="lg:col-span-7 grid gap-3 sm:grid-cols-2 text-xs">
               {[
-                'Opaque 32-byte server-side DB sessions (SHA-256 hashed)',
-                'Signed double-submit CSRF tokens + CORS origin allowlisting',
-                'bcrypt password hashing & login rate limiting',
-                'Parameterized Prisma queries against SQL injection',
-                'Database triggers blocking UPDATE/DELETE on audit_logs',
-                'Zero client-side authorization or localStorage tokens',
+                'Server-side PostgreSQL sessions',
+                'HTTP-only cookies & CSRF protection',
+                'Binary magic-byte upload checks',
+                'Authorized backend file streaming',
+                'Append-only DB audit triggers',
+                'SHA-256 hash-chain verification',
               ].map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-2.5 rounded-[8px] border border-[#17283D] bg-[#17283D]/70 p-3.5"
+                  className="flex items-center gap-2.5 rounded-[8px] border border-[#17283D] bg-[#17283D]/70 px-3.5 py-3"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
                   <span className="text-[#E2E8F0]">{item}</span>
                 </div>
               ))}
@@ -375,21 +345,21 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Section 8: Footer */}
+      {/* Footer */}
       <footer className="border-t border-[#E2E8F0] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-7 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 font-semibold text-[#101C2C]">
             <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
-            TrustVault — Enterprise Security Command Center
+            TrustVault
           </div>
           <div className="flex items-center gap-5">
             <Link to="/login" className="hover:text-[#2563EB]">
               Sign In
             </Link>
             <Link to="/register" className="hover:text-[#2563EB]">
-              Register
+              Get Started
             </Link>
-            <span>HTTP-Only Sessions · Append-Only Audit</span>
+            <span>Secure Document Platform</span>
           </div>
         </div>
       </footer>

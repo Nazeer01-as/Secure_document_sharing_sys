@@ -46,7 +46,7 @@ export function ProfilePage() {
   return (
     <PageContainer
       title="User Profile"
-      subtitle="Manage your verified account identity and active session."
+      subtitle="Your account identity and active session."
     >
       <div className="mx-auto max-w-3xl space-y-6">
         <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-xs space-y-6">

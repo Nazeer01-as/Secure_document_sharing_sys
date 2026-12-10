@@ -138,7 +138,7 @@ export function AdminDashboardPage() {
   return (
     <PageContainer
       title="Administrator Console"
-      subtitle="Protected by server-side ADMIN role verification. Monitor registered users and global security events."
+      subtitle="System-wide users, documents, and audit activity."
     >
       {error && <ErrorState message={error} onRetry={() => loadUsersAndStats(1)} />}
 

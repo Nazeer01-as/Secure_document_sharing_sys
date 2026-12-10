@@ -51,31 +51,27 @@ export function LoginPage() {
           </Link>
 
           <h2 className="mt-12 text-3xl font-bold tracking-tight leading-snug">
-            Enterprise Security Command Center
+            Private. Controlled. Verifiable.
           </h2>
-          <p className="mt-3 text-sm text-[#C0C7D1] leading-relaxed">
-            Sign in to manage confidential documents, enforce granular permissions, and inspect
-            your tamper-evident audit ledger.
+          <p className="mt-3 text-sm text-[#C0C7D1]">
+            Access your confidential vault and permission controls.
           </p>
 
           <ul className="mt-8 space-y-3 text-xs text-[#E2E8F0]">
             {[
-              'Server-side sessions stored as SHA-256 hashes in PostgreSQL',
-              'HTTP-only Secure cookies with signed CSRF protection',
-              'Zero authentication tokens stored in browser localStorage',
-              'Every login recorded transactionally in the audit chain',
+              'Server-side session authentication',
+              'HTTP-only cookies with CSRF protection',
+              'Every access logged in the audit chain',
             ].map((point) => (
-              <li key={point} className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+              <li key={point} className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
                 <span>{point}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="text-xs text-[#C0C7D1]/70">
-          TrustVault Document Governance · Zero-Trust Backend Enforcement
-        </p>
+        <p className="text-xs text-[#C0C7D1]/70">TrustVault · Enterprise Document Governance</p>
       </div>
 
       {/* Right login form */}
@@ -91,10 +87,8 @@ export function LoginPage() {
           </div>
 
           <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-8 shadow-sm">
-            <h1 className="text-xl font-bold text-[#101C2C]">Sign in to your account</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Authenticate with your registered TrustVault credentials.
-            </p>
+            <h1 className="text-xl font-bold text-[#101C2C]">Sign in</h1>
+            <p className="mt-1 text-sm text-slate-500">Enter your credentials to continue.</p>
 
             {error && (
               <div
@@ -125,11 +119,11 @@ export function LoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
+                  placeholder="Enter password"
                 />
               </FormField>
 
-              <div className="flex items-center justify-between pt-1">
+              <div className="flex items-center justify-end">
                 <button
                   type="button"
                   onClick={() => setForgotOpen(true)}
@@ -145,12 +139,12 @@ export function LoginPage() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8] disabled:opacity-60"
               >
                 <Lock className="h-4 w-4" />
-                {submitting ? 'Authenticating...' : 'Sign In'}
+                {submitting ? 'Signing In...' : 'Sign In'}
               </button>
             </form>
 
             <div className="mt-6 border-t border-[#E2E8F0] pt-5 text-center text-sm text-slate-600">
-              New to TrustVault?{' '}
+              Don&apos;t have an account?{' '}
               <Link
                 to="/register"
                 className="font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
@@ -165,16 +159,15 @@ export function LoginPage() {
       <Modal
         open={forgotOpen}
         onClose={() => setForgotOpen(false)}
-        title="Password Recovery Policy"
+        title="Password Reset"
         maxWidthClass="max-w-md"
       >
-        <div className="space-y-4 text-sm text-slate-600">
+        <div className="space-y-4 text-slate-600">
           <div className="flex items-start gap-3">
             <HelpCircle className="h-5 w-5 text-[#0284C7] shrink-0 mt-0.5" />
             <p className="text-xs leading-relaxed">
-              Self-service email password reset is disabled in this environment because no
-              external mail relay is configured. If you are already signed in, you can change
-              your password securely under <strong>Settings → Password Management</strong>.
+              Email-based password reset is not enabled on this server. Signed-in users can
+              update their password anytime under <strong>Settings</strong>.
             </p>
           </div>
           <div className="flex justify-end border-t border-[#E2E8F0] pt-3">
@@ -183,7 +176,7 @@ export function LoginPage() {
               onClick={() => setForgotOpen(false)}
               className="rounded-[8px] bg-[#101C2C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#17283D]"
             >
-              Understood
+              Close
             </button>
           </div>
         </div>

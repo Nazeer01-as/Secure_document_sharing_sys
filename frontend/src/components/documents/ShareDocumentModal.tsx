@@ -148,9 +148,7 @@ export function ShareDocumentModal({
                 <Eye className="h-4 w-4 text-[#2563EB] mt-0.5 shrink-0" />
                 <div>
                   <p className="text-sm font-semibold text-[#101C2C]">VIEW</p>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    Can view, cannot use the application&apos;s download endpoint.
-                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">View online only</p>
                 </div>
               </button>
 
@@ -166,9 +164,7 @@ export function ShareDocumentModal({
                 <Download className="h-4 w-4 text-[#16A34A] mt-0.5 shrink-0" />
                 <div>
                   <p className="text-sm font-semibold text-[#101C2C]">DOWNLOAD</p>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    Can view and download authorized copies.
-                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">View and download</p>
                 </div>
               </button>
             </div>

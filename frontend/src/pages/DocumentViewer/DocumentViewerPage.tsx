@@ -219,11 +219,9 @@ export function DocumentViewerPage() {
       }
     >
       {accessLevel === 'VIEW' && (
-        <div className="rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
-          <strong>VIEW-Only Access:</strong> The download control is hidden and the
-          backend&apos;s download endpoint enforces HTTP 403 for this permission. Note that any
-          content rendered on a screen can still be photographed or captured externally—TrustVault
-          prevents application-level downloads, not physical/OS screen capture.
+        <div className="rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+          <strong>View Only:</strong> Application downloads are disabled by the server (screen
+          capture cannot be restricted by browsers).
         </div>
       )}
 

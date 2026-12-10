@@ -51,7 +51,7 @@ export function UploadDocumentPage() {
   return (
     <PageContainer
       title="Upload Document"
-      subtitle="Upload confidential documents into private storage with server-side validation."
+      subtitle="PDF, Word, TXT, PNG, or JPG up to 10 MB."
     >
       <div className="mx-auto max-w-2xl rounded-[12px] border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-xs space-y-6">
         {error && (
@@ -71,8 +71,7 @@ export function UploadDocumentPage() {
             <div>
               <h2 className="text-lg font-bold text-[#101C2C]">Upload Complete</h2>
               <p className="mt-1 text-sm text-slate-600">
-                <strong>{uploadedDoc.originalFilename}</strong> is stored privately and logged
-                in the audit ledger.
+                <strong>{uploadedDoc.originalFilename}</strong> is saved privately.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -81,13 +80,13 @@ export function UploadDocumentPage() {
                 onClick={() => navigate(`/documents/${uploadedDoc.id}`)}
                 className="rounded-[8px] bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
               >
-                Open Document Viewer
+                Open Document
               </button>
               <Link
                 to="/documents"
                 className="rounded-[8px] border border-[#C0C7D1] bg-white px-4 py-2 text-xs font-semibold text-[#101C2C] hover:bg-slate-50"
               >
-                Go to My Documents
+                My Documents
               </Link>
               <button
                 type="button"
@@ -104,7 +103,7 @@ export function UploadDocumentPage() {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <UploadDropzone
               selectedFile={selectedFile}
               onSelectFile={(f) => {
@@ -117,7 +116,7 @@ export function UploadDocumentPage() {
             <FormField
               label="Document Name (Optional)"
               htmlFor="upload-doc-name"
-              hint="Leave blank to keep the original filename. Original file extension is preserved."
+              hint="Leave blank to keep original filename."
             >
               <Input
                 id="upload-doc-name"
@@ -133,7 +132,7 @@ export function UploadDocumentPage() {
             {uploading && (
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-medium text-slate-600">
-                  <span>Uploading &amp; verifying binary signature...</span>
+                  <span>Uploading...</span>
                   <span>{progress}%</span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
@@ -145,26 +144,15 @@ export function UploadDocumentPage() {
               </div>
             )}
 
-            <div className="grid gap-3 sm:grid-cols-2 text-xs">
-              <div className="flex items-start gap-2.5 rounded-[10px] border border-[#E2E8F0] bg-[#F4F6FA] p-3.5">
-                <Lock className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-[#101C2C]">Private By Default</p>
-                  <p className="text-slate-600 mt-0.5">
-                    Accessible only to you until shared. Internal storage keys are never exposed.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 rounded-[10px] border border-[#E2E8F0] bg-[#F4F6FA] p-3.5">
-                <ShieldCheck className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-[#101C2C]">Backend Inspection</p>
-                  <p className="text-slate-600 mt-0.5">
-                    Server verifies size (10 MB max), MIME type, and file magic bytes.
-                  </p>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#E2E8F0] bg-[#F4F6FA] px-4 py-2.5 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 text-[#2563EB]" />
+                Private by default
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#16A34A]" />
+                Server signature check
+              </span>
             </div>
 
             <button
@@ -173,7 +161,7 @@ export function UploadDocumentPage() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8] disabled:opacity-50"
             >
               <Upload className="h-4 w-4" />
-              {uploading ? 'Uploading Document...' : 'Upload to Private Vault'}
+              {uploading ? 'Uploading...' : 'Upload Document'}
             </button>
           </form>
         )}

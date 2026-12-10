@@ -61,10 +61,10 @@ export function IntegrityStatus({
 
             <p className="mt-1 text-xs text-slate-600">
               {!result
-                ? 'Run live SHA-256 hash-chain verification against the PostgreSQL audit ledger.'
+                ? 'Verify the SHA-256 hash chain against PostgreSQL.'
                 : result.valid
-                  ? `All ${result.verifiedEntries} of ${result.totalEntries} audit records verified intact from genesis.`
-                  : `Hash-chain tampering detected at sequence #${result.firstTamperedSequence}: ${result.reason}`}
+                  ? `${result.verifiedEntries} of ${result.totalEntries} entries verified intact.`
+                  : `Tampering detected at sequence #${result.firstTamperedSequence}: ${result.reason}`}
             </p>
 
             {verifiedAt && (

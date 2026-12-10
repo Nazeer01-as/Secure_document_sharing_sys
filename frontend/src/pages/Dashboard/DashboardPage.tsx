@@ -108,7 +108,7 @@ export function DashboardPage() {
   return (
     <PageContainer
       title="Security Command Center"
-      subtitle="Monitor your documents, manage access, and review security activity."
+      subtitle="Overview of your documents, active permissions, and security activity."
       actions={
         <div className="flex items-center gap-2 rounded-[8px] border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs text-slate-600">
           <ShieldCheck className="h-4 w-4 text-[#16A34A]" />
@@ -128,28 +128,28 @@ export function DashboardPage() {
           <MetricCard
             label="Total Documents"
             value={ownedTotal}
-            description="Private & shared files you own"
+            description="Files you own"
             icon={FileText}
             accent="navy"
           />
           <MetricCard
             label="Shared Documents"
             value={sharedDocumentsCount}
-            description="Owned files with active recipients"
+            description="Shared with others"
             icon={Share2}
             accent="blue"
           />
           <MetricCard
             label="Active Permissions"
             value={activePermissionsCount}
-            description="Total active recipient grants"
+            description="Active recipient grants"
             icon={KeyRound}
             accent="green"
           />
           <MetricCard
             label="Shared With Me"
             value={sharedWithMeTotal}
-            description="External documents accessible to you"
+            description="Shared by others"
             icon={Users}
             accent="info"
           />
@@ -172,20 +172,20 @@ export function DashboardPage() {
       <section aria-label="Quick Actions" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <QuickActionButton
           label="Upload Document"
-          description="Verify signature & store privately"
+          description="Add a private file"
           icon={Upload}
           to="/upload"
         />
         <QuickActionButton
           label="Share Document"
-          description="Grant VIEW or DOWNLOAD access"
+          description="Grant access by email"
           icon={Share2}
           onClick={() => {
             if (ownedDocs.length === 0) {
               showToast({
                 variant: 'info',
-                title: 'No Documents to Share',
-                description: 'Upload a document first before granting recipient access.',
+                title: 'No Documents',
+                description: 'Upload a document first.',
               });
               return;
             }
@@ -194,13 +194,13 @@ export function DashboardPage() {
         />
         <QuickActionButton
           label="Manage Permissions"
-          description="Review or revoke active grants"
+          description="Review or revoke access"
           icon={KeyRound}
           to="/access"
         />
         <QuickActionButton
           label="View Audit Trail"
-          description="Inspect cryptographic ledger"
+          description="Inspect activity ledger"
           icon={History}
           to="/audit"
         />
@@ -209,29 +209,21 @@ export function DashboardPage() {
       {/* Activity + Recent Documents */}
       <div className="grid gap-6 xl:grid-cols-12">
         <section className="xl:col-span-7 rounded-[12px] border border-[#E2E8F0] bg-white shadow-xs overflow-hidden">
-          <div className="border-b border-[#E2E8F0] px-5 py-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-sm font-bold text-[#101C2C]">Recent Security Activity</h2>
-              <p className="text-xs text-slate-500">
-                Latest server-recorded audit actions across your account
-              </p>
-            </div>
+          <div className="border-b border-[#E2E8F0] px-5 py-3.5">
+            <h2 className="text-sm font-bold text-[#101C2C]">Recent Security Activity</h2>
           </div>
           {loading ? (
             <TableSkeleton rows={5} />
           ) : activityLogs.length === 0 ? (
-            <p className="p-8 text-center text-xs text-slate-500">
-              No audit activity recorded yet.
-            </p>
+            <p className="p-8 text-center text-xs text-slate-500">No activity recorded yet.</p>
           ) : (
             <ActivityTable logs={activityLogs.slice(0, 6)} />
           )}
         </section>
 
         <section className="xl:col-span-5 rounded-[12px] border border-[#E2E8F0] bg-white shadow-xs overflow-hidden">
-          <div className="border-b border-[#E2E8F0] px-5 py-4">
+          <div className="border-b border-[#E2E8F0] px-5 py-3.5">
             <h2 className="text-sm font-bold text-[#101C2C]">Recent Documents</h2>
-            <p className="text-xs text-slate-500">Your latest encrypted vault uploads</p>
           </div>
           {loading ? (
             <TableSkeleton rows={5} />

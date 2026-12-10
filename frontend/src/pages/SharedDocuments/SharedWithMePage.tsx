@@ -84,7 +84,7 @@ export function SharedWithMePage() {
   return (
     <PageContainer
       title="Shared With Me"
-      subtitle="Documents shared with your account. The backend verifies your active permission on every request."
+      subtitle="Documents shared with your account."
     >
       {error && <ErrorState message={error} onRetry={() => loadShared(pagination.page)} />}
 

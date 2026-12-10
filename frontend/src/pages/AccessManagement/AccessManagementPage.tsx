@@ -144,7 +144,7 @@ export function AccessManagementPage() {
   return (
     <PageContainer
       title="Access Management"
-      subtitle="Control who can access your confidential documents."
+      subtitle="Manage or revoke active permissions on your documents."
       actions={
         <button
           type="button"
@@ -218,7 +218,7 @@ export function AccessManagementPage() {
         loading={revoking}
         variant="warning"
         title="Revoke Document Access?"
-        description="The selected user will no longer be able to access this document through TrustVault."
+        description="This user will immediately lose access to this document."
         confirmLabel="Revoke Access"
       />
 

@@ -132,7 +132,7 @@ export function MyDocumentsPage() {
   return (
     <PageContainer
       title="My Documents"
-      subtitle="Manage your confidential documents and control who can access them."
+      subtitle="Private by default. Manage sharing and access per file."
       actions={
         <Link
           to="/upload"

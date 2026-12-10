@@ -66,16 +66,11 @@ export function SecurityEventsPage() {
   return (
     <PageContainer
       title="Security Events"
-      subtitle="Chronological monitor of confirmed authentication, access, sharing, and revocation events."
+      subtitle="Confirmed authentication, sharing, and access events."
     >
-      <div className="flex items-start gap-3 rounded-[10px] border border-[#E2E8F0] bg-white px-4 py-3 text-xs text-slate-600">
-        <Info className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
-        <p>
-          <strong>Audit Transparency:</strong> TrustVault records confirmed security actions
-          transactionally in PostgreSQL (`REGISTER`, `LOGIN`, `LOGOUT`, `UPLOAD`, `SHARE`,
-          `REVOKE`, `VIEW`, `DOWNLOAD`, `DELETE`). Failed login attempts are blocked and
-          rate-limited (`401`/`429`) by the API and are not fabricated here.
-        </p>
+      <div className="flex items-center gap-2.5 rounded-[10px] border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs text-slate-600">
+        <Info className="h-4 w-4 text-[#0284C7] shrink-0" />
+        <span>Showing confirmed server-side audit events recorded in PostgreSQL.</span>
       </div>
 
       {verification && !verification.valid && (

@@ -151,7 +151,7 @@ export function AuditTrailPage() {
   return (
     <PageContainer
       title={documentIdParam ? `Document Audit: ${docTitle || 'Loading...'}` : 'Audit & Activity Trail'}
-      subtitle="Complete visibility into security-relevant document activities. Read-only and tamper-evident."
+      subtitle="Read-only, hash-chained record of account and document events."
       actions={
         documentIdParam ? (
           <Link

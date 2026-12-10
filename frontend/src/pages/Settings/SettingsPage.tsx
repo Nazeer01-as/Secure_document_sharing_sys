@@ -91,7 +91,7 @@ export function SettingsPage() {
   return (
     <PageContainer
       title="Settings"
-      subtitle="Manage account details, password credentials, and active session security."
+      subtitle="Account details, password, and session security."
     >
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Account Settings */}
@@ -208,10 +208,7 @@ export function SettingsPage() {
               <p className="font-semibold text-[#101C2C]">
                 Active HTTP-Only Session ({user?.role})
               </p>
-              <p>
-                Authentication uses an opaque server-side session cookie (`tv_session`) paired
-                with signed `X-CSRF-Token` validation. Nothing is stored in localStorage.
-              </p>
+              <p>Server-side session with CSRF protection.</p>
             </div>
             <button
               type="button"

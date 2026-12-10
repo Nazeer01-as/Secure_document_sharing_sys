@@ -28,12 +28,12 @@ export function RegisterPage() {
     setError(null);
 
     if (password !== confirmPassword) {
-      setError('Password and Confirm Password do not match.');
+      setError('Passwords do not match.');
       return;
     }
 
     if (strength.score < 4) {
-      setError('Password must be 8+ characters with uppercase, lowercase, and a number.');
+      setError('Use 8+ characters with uppercase, lowercase, and a number.');
       return;
     }
 
@@ -42,8 +42,8 @@ export function RegisterPage() {
       await register(name, email, password);
       showToast({
         variant: 'success',
-        title: 'Account Created',
-        description: 'Your secure server-side session is active.',
+        title: 'Welcome to TrustVault',
+        description: 'Your account is ready.',
       });
       navigate('/dashboard');
     } catch (err) {
@@ -77,33 +77,30 @@ export function RegisterPage() {
           </Link>
 
           <h2 className="mt-12 text-3xl font-bold tracking-tight leading-snug">
-            Create Your Verified Vault Account
+            Create Your Vault Account
           </h2>
-          <p className="mt-3 text-sm text-[#C0C7D1] leading-relaxed">
-            Every account receives isolated private storage, strict server-enforced sharing
-            controls, and an auditable activity ledger.
+          <p className="mt-3 text-sm text-[#C0C7D1]">
+            Start sharing confidential files with full access control.
           </p>
 
           <ul className="mt-8 space-y-3 text-xs text-[#E2E8F0]">
             {[
-              'Passwords hashed with bcrypt before storage',
-              'Default USER role enforced server-side (mass-assignment safe)',
-              'Files private by default until explicitly shared',
+              'bcrypt-hashed account credentials',
+              'Files remain private by default',
+              'Full visibility over every share and view',
             ].map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+              <li key={item} className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="text-xs text-[#C0C7D1]/70">
-          TrustVault Document Governance · Blue &amp; Silver Command Center
-        </p>
+        <p className="text-xs text-[#C0C7D1]/70">TrustVault · Enterprise Document Governance</p>
       </div>
 
-      {/* Right registration form */}
+      {/* Right form */}
       <div className="flex flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:col-span-7 lg:px-12">
         <div className="mx-auto w-full max-w-md">
           <div className="mb-8 flex items-center justify-center lg:hidden">
@@ -116,10 +113,8 @@ export function RegisterPage() {
           </div>
 
           <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-8 shadow-sm">
-            <h1 className="text-xl font-bold text-[#101C2C]">Create your secure account</h1>
-            <p className="mt-1 text-sm text-slate-500">
-              All fields are validated both client-side and on the server.
-            </p>
+            <h1 className="text-xl font-bold text-[#101C2C]">Create account</h1>
+            <p className="mt-1 text-sm text-slate-500">Set up your TrustVault workspace access.</p>
 
             {error && (
               <div
@@ -163,14 +158,14 @@ export function RegisterPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 8 characters"
+                  placeholder="8+ characters"
                 />
               </FormField>
 
               {password.length > 0 && (
                 <div className="rounded-[8px] border border-[#E2E8F0] bg-[#F4F6FA] p-3 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-600">Password Strength</span>
+                    <span className="text-slate-600">Strength</span>
                     <span className="font-semibold text-[#101C2C]">{strength.label}</span>
                   </div>
                   <div className="grid grid-cols-4 gap-1.5">
@@ -183,18 +178,18 @@ export function RegisterPage() {
                       />
                     ))}
                   </div>
-                  <div className="grid grid-cols-2 gap-1 text-[11px] text-slate-600 pt-1">
+                  <div className="grid grid-cols-2 gap-1 text-[11px] text-slate-500 pt-0.5">
                     <span className={strength.checks.length ? 'text-[#16A34A] font-medium' : ''}>
-                      • 8+ characters
+                      • 8+ chars
                     </span>
                     <span className={strength.checks.upper ? 'text-[#16A34A] font-medium' : ''}>
-                      • Uppercase (A–Z)
+                      • Uppercase
                     </span>
                     <span className={strength.checks.lower ? 'text-[#16A34A] font-medium' : ''}>
-                      • Lowercase (a–z)
+                      • Lowercase
                     </span>
                     <span className={strength.checks.number ? 'text-[#16A34A] font-medium' : ''}>
-                      • Number (0–9)
+                      • Number
                     </span>
                   </div>
                 </div>
@@ -207,7 +202,7 @@ export function RegisterPage() {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-enter your password"
+                  placeholder="Repeat password"
                 />
               </FormField>
 
@@ -222,7 +217,7 @@ export function RegisterPage() {
             </form>
 
             <div className="mt-6 border-t border-[#E2E8F0] pt-5 text-center text-sm text-slate-600">
-              Already registered?{' '}
+              Already have an account?{' '}
               <Link to="/login" className="font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
                 Sign In
               </Link>
