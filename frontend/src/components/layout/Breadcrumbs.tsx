@@ -11,7 +11,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500">
       <Link to="/dashboard" className="font-medium hover:text-[#2563EB] transition-colors">
-        TrustVault
+        Vaultora
       </Link>
       {items.map((item, idx) => (
         <Fragment key={`${item.label}-${idx}`}>

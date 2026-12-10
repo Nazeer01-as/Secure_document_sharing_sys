@@ -50,7 +50,7 @@ export function RegisterPage() {
       await register(name, email, password);
       showToast({
         variant: 'success',
-        title: 'Welcome to TrustVault',
+        title: 'Welcome to Vaultora',
         description: 'Your account is ready.',
       });
       navigate('/dashboard');
@@ -81,16 +81,18 @@ export function RegisterPage() {
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <span className="block text-lg font-bold tracking-tight">TrustVault</span>
-              <span className="block text-xs text-[#C0C7D1]">Secure Document Platform</span>
+              <span className="block text-lg font-bold tracking-tight">Vaultora</span>
+              <span className="block text-xs text-[#C0C7D1]">
+                Secure Document Governance Platform
+              </span>
             </div>
           </Link>
 
           <h2 className="mt-12 text-3xl font-bold tracking-tight leading-snug">
-            Create Your Vault Account
+            Your Documents. Your Control. Your Security.
           </h2>
           <p className="mt-3 text-sm text-[#C0C7D1]">
-            Start sharing confidential files with full access control.
+            Share sensitive documents with complete access visibility.
           </p>
 
           <ul className="mt-8 space-y-3 text-xs text-[#E2E8F0]">
@@ -107,7 +109,7 @@ export function RegisterPage() {
           </ul>
         </div>
 
-        <p className="text-xs text-[#C0C7D1]/70">TrustVault · Enterprise Document Governance</p>
+        <p className="text-xs text-[#C0C7D1]/70">Vaultora · Secure Document Governance</p>
       </div>
 
       {/* Right form */}
@@ -118,13 +120,13 @@ export function RegisterPage() {
               <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#2563EB] text-white">
                 <ShieldCheck className="h-5 w-5" />
               </div>
-              <span className="text-xl font-bold text-[#101C2C]">TrustVault</span>
+              <span className="text-xl font-bold text-[#101C2C]">Vaultora</span>
             </Link>
           </div>
 
           <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-8 shadow-sm">
             <h1 className="text-xl font-bold text-[#101C2C]">Create account</h1>
-            <p className="mt-1 text-sm text-slate-500">Set up your TrustVault workspace access.</p>
+            <p className="mt-1 text-sm text-slate-500">Set up your Vaultora workspace access.</p>
 
             {error && (
               <div

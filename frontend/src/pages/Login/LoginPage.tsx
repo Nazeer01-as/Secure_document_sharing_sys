@@ -55,13 +55,15 @@ export function LoginPage() {
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <span className="block text-lg font-bold tracking-tight">TrustVault</span>
-              <span className="block text-xs text-[#C0C7D1]">Secure Document Platform</span>
+              <span className="block text-lg font-bold tracking-tight">Vaultora</span>
+              <span className="block text-xs text-[#C0C7D1]">
+                Secure Document Governance Platform
+              </span>
             </div>
           </Link>
 
           <h2 className="mt-12 text-3xl font-bold tracking-tight leading-snug">
-            Private. Controlled. Verifiable.
+            Your Documents. Your Control. Your Security.
           </h2>
           <p className="mt-3 text-sm text-[#C0C7D1]">
             Access your confidential vault and permission controls.
@@ -81,7 +83,7 @@ export function LoginPage() {
           </ul>
         </div>
 
-        <p className="text-xs text-[#C0C7D1]/70">TrustVault · Enterprise Document Governance</p>
+        <p className="text-xs text-[#C0C7D1]/70">Vaultora · Secure Document Governance</p>
       </div>
 
       {/* Right login form */}
@@ -92,7 +94,7 @@ export function LoginPage() {
               <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#2563EB] text-white">
                 <ShieldCheck className="h-5 w-5" />
               </div>
-              <span className="text-xl font-bold text-[#101C2C]">TrustVault</span>
+              <span className="text-xl font-bold text-[#101C2C]">Vaultora</span>
             </Link>
           </div>
 

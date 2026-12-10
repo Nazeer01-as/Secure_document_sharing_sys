@@ -101,7 +101,7 @@ export function SettingsPage() {
               Account Settings
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Email address and role are locked for identity &amp; audit integrity.
+              Email and role are fixed for audit integrity.
             </p>
           </div>
 
@@ -231,14 +231,13 @@ export function SettingsPage() {
           </div>
           <div className="grid gap-3 text-xs text-slate-600 sm:grid-cols-2">
             <div>
-              <p className="font-semibold text-[#101C2C]">TrustVault Version</p>
-              <p className="mt-0.5">v1.0.0 — Enterprise Security Command Center</p>
+              <p className="font-semibold text-[#101C2C]">Vaultora Version</p>
+              <p className="mt-0.5">v1.0.0 — Secure Document Governance Platform</p>
             </div>
             <div>
-              <p className="font-semibold text-[#101C2C]">Privacy &amp; Governance</p>
+              <p className="font-semibold text-[#101C2C]">Governance Model</p>
               <p className="mt-0.5">
-                Private-by-default uploads, immediate revocation, and SHA-256 hash-chained
-                PostgreSQL audit logging.
+                Private uploads, instant revocation, and hash-chained audit logs.
               </p>
             </div>
           </div>

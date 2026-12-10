@@ -90,10 +90,10 @@ export function Sidebar({
           {!collapsed && (
             <div className="min-w-0">
               <span className="block truncate text-sm font-bold tracking-tight text-white">
-                TrustVault
+                Vaultora
               </span>
               <span className="block truncate text-[11px] font-medium text-[#C0C7D1]">
-                Secure Document Platform
+                Document Governance
               </span>
             </div>
           )}

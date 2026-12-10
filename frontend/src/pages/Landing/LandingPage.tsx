@@ -27,9 +27,9 @@ export function LandingPage() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <span className="block text-base font-bold tracking-tight">TrustVault</span>
+              <span className="block text-base font-bold tracking-tight">Vaultora</span>
               <span className="hidden sm:block text-[10px] font-medium text-[#C0C7D1]">
-                Secure Document Platform
+                Secure Document Governance
               </span>
             </div>
           </Link>
@@ -82,7 +82,7 @@ export function LandingPage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-[8px] border border-[#2563EB]/40 bg-[#17283D] px-3 py-1.5 text-xs font-medium text-[#DBEAFE]">
                 <Lock className="h-3.5 w-3.5 text-[#2563EB]" />
-                Confidential Document Governance
+                Secure Document Governance Platform
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl leading-[1.12]">
@@ -133,7 +133,7 @@ export function LandingPage() {
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-white px-4 py-2.5">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
-                      <span className="text-xs font-bold text-[#101C2C]">TrustVault Vault</span>
+                      <span className="text-xs font-bold text-[#101C2C]">Vaultora Workspace</span>
                     </div>
                     <span className="rounded-[6px] bg-green-50 px-2 py-0.5 text-[10px] font-semibold text-[#16A34A]">
                       Preview
@@ -202,7 +202,7 @@ export function LandingPage() {
       <section id="features" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">
-            Why TrustVault
+            Why Vaultora
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#101C2C] sm:text-3xl">
             Built for server-enforced confidentiality
@@ -350,7 +350,7 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-7 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 font-semibold text-[#101C2C]">
             <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
-            TrustVault
+            Vaultora
           </div>
           <div className="flex items-center gap-5">
             <Link to="/login" className="hover:text-[#2563EB]">
@@ -359,7 +359,7 @@ export function LandingPage() {
             <Link to="/register" className="hover:text-[#2563EB]">
               Get Started
             </Link>
-            <span>Secure Document Platform</span>
+            <span>Secure Document Governance Platform</span>
           </div>
         </div>
       </footer>

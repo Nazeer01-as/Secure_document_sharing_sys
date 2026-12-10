@@ -65,7 +65,7 @@ function RouteFallback() {
     <div className="min-h-screen bg-[#F4F6FA] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#2563EB] border-t-transparent" />
-        <p className="text-xs font-semibold text-slate-600">Loading TrustVault module...</p>
+        <p className="text-xs font-semibold text-slate-600">Loading Vaultora...</p>
       </div>
     </div>
   );

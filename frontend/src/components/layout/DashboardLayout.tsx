@@ -93,7 +93,7 @@ function resolveRouteMeta(pathname: string): RouteMeta {
     };
   }
   return {
-    title: 'TrustVault',
+    title: 'Vaultora',
     breadcrumbs: [{ label: 'Workspace' }],
   };
 }
@@ -160,18 +160,15 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       <Modal
         open={helpOpen}
         onClose={() => setHelpOpen(false)}
-        title="TrustVault Security & Support"
-        subtitle="Enterprise Document Governance Reference"
+        title="Vaultora Security Reference"
       >
         <div className="space-y-4 text-sm text-slate-700">
           <div className="flex items-start gap-3 rounded-[10px] border border-[#E2E8F0] bg-[#F4F6FA] p-4">
             <ShieldCheck className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-[#101C2C]">Backend-Enforced Access Control</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Every view, download, share, and revocation check is validated against live
-                PostgreSQL permissions on the server. Revoking a user&apos;s access blocks
-                all subsequent API calls immediately.
+              <p className="font-semibold text-[#101C2C]">Server-Enforced Access</p>
+              <p className="mt-1 text-xs text-slate-600">
+                All views, downloads, shares, and revocations are verified on the server.
               </p>
             </div>
           </div>
@@ -179,16 +176,15 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           <div className="flex items-start gap-3 rounded-[10px] border border-[#E2E8F0] bg-white p-4">
             <Lock className="h-5 w-5 text-[#16A34A] shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-[#101C2C]">Supported Document Formats</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                PDF, DOC, DOCX, TXT, PNG, and JPG up to 10 MB. Uploaded files undergo
-                server-side binary magic-byte inspection before storage.
+              <p className="font-semibold text-[#101C2C]">Supported Formats</p>
+              <p className="mt-1 text-xs text-slate-600">
+                PDF, DOC, DOCX, TXT, PNG, and JPG up to 10 MB.
               </p>
             </div>
           </div>
 
           <div className="border-t border-[#E2E8F0] pt-3 text-xs text-slate-500 flex items-center justify-between">
-            <span>TrustVault Enterprise Platform v1.0</span>
+            <span>Vaultora v1.0</span>
             <button
               type="button"
               onClick={() => setHelpOpen(false)}

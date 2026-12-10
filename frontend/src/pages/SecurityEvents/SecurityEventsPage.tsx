@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, Info, ShieldAlert } from 'lucide-react';
+import { Activity, ShieldAlert } from 'lucide-react';
 import { EmptyState } from '../../components/common/EmptyState';
 import { ErrorState } from '../../components/common/ErrorState';
 import { TableSkeleton } from '../../components/common/LoadingSkeleton';
@@ -66,12 +66,8 @@ export function SecurityEventsPage() {
   return (
     <PageContainer
       title="Security Events"
-      subtitle="Confirmed authentication, sharing, and access events."
+      subtitle="Confirmed server-recorded authentication, sharing, and access events."
     >
-      <div className="flex items-center gap-2.5 rounded-[10px] border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs text-slate-600">
-        <Info className="h-4 w-4 text-[#0284C7] shrink-0" />
-        <span>Showing confirmed server-side audit events recorded in PostgreSQL.</span>
-      </div>
 
       {verification && !verification.valid && (
         <div
