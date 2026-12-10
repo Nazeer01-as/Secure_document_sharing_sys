@@ -6,20 +6,20 @@ All automated tests are implemented with **Vitest** and **Supertest** and execut
 
 ### Executed Test Results
 
-Command: `npm run typecheck --workspace=backend && npm test`  
-Result: **9 passed (9 test files), 29 passed (29 tests), 0 skipped, 0 failed** (Duration: `234.82s`)
+Command: `npm run typecheck --workspace=backend && npm run typecheck --workspace=frontend && npm run build && npm test`  
+Result: **9 passed (9 test files), 30 passed (30 tests), 0 skipped, 0 failed**
 
-| Test File | Scope | Passed | Failed | Skipped | Duration |
-|---|---|---|---|---|---|
-| `tests/auth.test.ts` | Suite A: CSRF enforcement, registration, bcrypt hashing, role mass-assignment defense, login, invalid password, expired session, forged cookie | 5 | 0 | 0 | 29.68s |
-| `tests/documents.test.ts` | Suite B: Private-by-default upload, `storageKey` hiding, IDOR (`403`/`404`/`400`), non-owner delete rejection, soft delete + audit retention | 1 | 0 | 0 | 52.64s |
-| `tests/sharing-and-revocation.test.ts` | Suites C & D: `VIEW` vs `DOWNLOAD` matrix, self/duplicate/non-owner share blocking, immediate revocation (G2/G3/G4), re-share history | 1 | 0 | 0 | 76.12s |
-| `tests/audit-trail.test.ts` | Suite E: 1:1 audit entries (`UPLOAD`, `SHARE`, `VIEW`, `DOWNLOAD`, `REVOKE`), unauthorized audit denial (`403`), DB trigger rejection (`P0001`), simulated tamper detection via `/api/audit/verify` | 1 | 0 | 0 | 49.36s |
-| `tests/api-security.test.ts` | Suite F: SQL injection neutralization in login, UUID parameters, and audit search | 1 | 0 | 0 | 12.10s |
-| `backend/src/__tests__/app-security.test.ts` | Health check, CORS origin rejection, CSRF rejection, Zod validation, 401 guard, 429 rate limiting | 6 | 0 | 0 | 178ms |
-| `backend/src/__tests__/crypto.test.ts` | CSPRNG tokens, SHA-256, `stableStringify`, audit hash tamper detection, constant-time HMAC | 4 | 0 | 0 | 9ms |
-| `backend/src/__tests__/auditVerify.test.ts` | Empty chain, intact chain, payload tamper detection, broken `previous_hash` detection | 4 | 0 | 0 | 11ms |
-| `backend/src/__tests__/fileValidation.test.ts` | Magic bytes (PDF/PNG/JPG/TXT), spoofed `.pdf` rejection, binary `.txt` rejection, disallowed extensions, 10 MB limit, path traversal | 6 | 0 | 0 | 7ms |
+| Test File | Scope | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| `tests/auth.test.ts` | Suite A: CSRF enforcement, registration, bcrypt hashing, role mass-assignment defense, login, invalid password, expired session, forged cookie | 5 | 0 | 0 |
+| `tests/documents.test.ts` | Suite B: Private-by-default upload, `storageKey` hiding, IDOR (`403`/`404`/`400`), non-owner delete rejection, soft delete + audit retention | 1 | 0 | 0 |
+| `tests/sharing-and-revocation.test.ts` | Suites C & D: `VIEW` vs `DOWNLOAD` matrix, self/duplicate/non-owner share blocking, immediate revocation (G2/G3/G4), re-share history | 1 | 0 | 0 |
+| `tests/audit-trail.test.ts` | Suite E: 1:1 audit entries (`UPLOAD`, `SHARE`, `VIEW`, `DOWNLOAD`, `REVOKE`), unauthorized audit denial (`403`), DB trigger rejection (`P0001`), simulated tamper detection via `/api/audit/verify` | 1 | 0 | 0 |
+| `tests/api-security.test.ts` | Suite F: SQL injection neutralization in login, UUID parameters, and audit search | 1 | 0 | 0 |
+| `backend/src/__tests__/app-security.test.ts` | Health check, CORS origin rejection, CSRF rejection (auth, profile, password), Zod validation, 401 guards, 429 rate limiting | 7 | 0 | 0 |
+| `backend/src/__tests__/crypto.test.ts` | CSPRNG tokens, SHA-256, `stableStringify`, audit hash tamper detection, constant-time HMAC | 4 | 0 | 0 |
+| `backend/src/__tests__/auditVerify.test.ts` | Empty chain, intact chain, payload tamper detection, broken `previous_hash` detection | 4 | 0 | 0 |
+| `backend/src/__tests__/fileValidation.test.ts` | Magic bytes (PDF/PNG/JPG/TXT), spoofed `.pdf` rejection, binary `.txt` rejection, disallowed extensions, 10 MB limit, path traversal | 6 | 0 | 0 |
 
 ---
 
