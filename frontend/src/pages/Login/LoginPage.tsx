@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CheckCircle2, HelpCircle, Lock, ShieldCheck } from 'lucide-react';
 import { Modal } from '../../components/common/Modal';
@@ -6,7 +6,7 @@ import { FormField } from '../../components/forms/FormField';
 import { Input } from '../../components/forms/Input';
 import { PasswordInput } from '../../components/forms/PasswordInput';
 import { useAuth } from '../../context/AuthContext';
-import { getApiErrorMessage } from '../../services/api';
+import { ensureCsrfToken, getApiErrorMessage } from '../../services/api';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -18,12 +18,20 @@ export function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [slowNotice, setSlowNotice] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
+
+  // Pre-warm Render backend & cache CSRF token while the user enters credentials
+  useEffect(() => {
+    ensureCsrfToken().catch(() => undefined);
+  }, []);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     setSubmitting(true);
+    setSlowNotice(false);
+    const slowTimer = window.setTimeout(() => setSlowNotice(true), 3000);
 
     try {
       await login(email, password);
@@ -31,7 +39,9 @@ export function LoginPage() {
     } catch (err) {
       setError(getApiErrorMessage(err, 'Invalid email or password'));
     } finally {
+      window.clearTimeout(slowTimer);
       setSubmitting(false);
+      setSlowNotice(false);
     }
   }
 
@@ -139,7 +149,11 @@ export function LoginPage() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8] disabled:opacity-60"
               >
                 <Lock className="h-4 w-4" />
-                {submitting ? 'Signing In...' : 'Sign In'}
+                {submitting
+                  ? slowNotice
+                    ? 'Waking up server & signing in...'
+                    : 'Signing In...'
+                  : 'Sign In'}
               </button>
             </form>
 

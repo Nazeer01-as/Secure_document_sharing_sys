@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Lock, ShieldCheck } from 'lucide-react';
 import { FormField } from '../../components/forms/FormField';
@@ -6,7 +6,7 @@ import { Input } from '../../components/forms/Input';
 import { PasswordInput } from '../../components/forms/PasswordInput';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
-import { getApiErrorMessage } from '../../services/api';
+import { ensureCsrfToken, getApiErrorMessage } from '../../services/api';
 import { evaluatePasswordStrength } from '../../utils/format';
 
 export function RegisterPage() {
@@ -20,6 +20,12 @@ export function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [slowNotice, setSlowNotice] = useState(false);
+
+  // Pre-warm Render backend & cache CSRF token while the user fills out the form
+  useEffect(() => {
+    ensureCsrfToken().catch(() => undefined);
+  }, []);
 
   const strength = evaluatePasswordStrength(password);
 
@@ -38,6 +44,8 @@ export function RegisterPage() {
     }
 
     setSubmitting(true);
+    setSlowNotice(false);
+    const slowTimer = window.setTimeout(() => setSlowNotice(true), 3000);
     try {
       await register(name, email, password);
       showToast({
@@ -49,7 +57,9 @@ export function RegisterPage() {
     } catch (err) {
       setError(getApiErrorMessage(err, 'Registration failed'));
     } finally {
+      window.clearTimeout(slowTimer);
       setSubmitting(false);
+      setSlowNotice(false);
     }
   }
 
@@ -212,7 +222,11 @@ export function RegisterPage() {
                 className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8] disabled:opacity-60"
               >
                 <Lock className="h-4 w-4" />
-                {submitting ? 'Creating Account...' : 'Create Account'}
+                {submitting
+                  ? slowNotice
+                    ? 'Waking up server & creating account...'
+                    : 'Creating Account...'
+                  : 'Create Account'}
               </button>
             </form>
 

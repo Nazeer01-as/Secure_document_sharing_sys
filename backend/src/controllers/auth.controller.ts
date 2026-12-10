@@ -1,4 +1,5 @@
 import bcrypt from 'bcrypt';
+import { Prisma } from '@prisma/client';
 import { NextFunction, Request, Response } from 'express';
 import {
   SESSION_COOKIE_NAME,
@@ -17,9 +18,9 @@ import {
   updateProfileSchema,
 } from '../validators/auth.validators';
 
-const BCRYPT_ROUNDS = env.NODE_ENV === 'test' ? 10 : 12;
+const BCRYPT_ROUNDS = 10;
 // Used to equalize timing when a login email does not exist
-const DUMMY_BCRYPT_HASH = '$2b$12$C6UzMDM.H6dfI/f/IKcEeO6V5uR6q5P0k4h6s0rC2kV9v0G6fH1W2';
+const DUMMY_BCRYPT_HASH = '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy';
 
 function getSessionExpiryDate(): Date {
   return new Date(Date.now() + env.SESSION_TTL_HOURS * 60 * 60 * 1000);
@@ -46,16 +47,6 @@ export async function registerHandler(
     }
 
     const { name, email, password } = parsed.data;
-
-    const existing = await prisma.user.findUnique({
-      where: { email },
-      select: { id: true },
-    });
-
-    if (existing) {
-      res.status(409).json({ error: 'An account with this email already exists' });
-      return;
-    }
 
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
     const rawSessionToken = generateOpaqueToken(32);
@@ -106,6 +97,13 @@ export async function registerHandler(
 
     res.status(201).json({ user, csrfToken });
   } catch (err) {
+    if (
+      err instanceof Prisma.PrismaClientKnownRequestError &&
+      err.code === 'P2002'
+    ) {
+      res.status(409).json({ error: 'An account with this email already exists' });
+      return;
+    }
     next(err);
   }
 }
